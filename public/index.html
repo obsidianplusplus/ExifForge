@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片 EXIF 编辑器</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📷 图片 EXIF 编辑器</h1>
+            <p>上传图片，查看和编辑 EXIF 元数据</p>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <p class="upload-text">点击选择图片或拖拽图片到此处</p>
+                <p class="upload-hint">支持 JPEG, PNG, TIFF 格式，最大 10MB</p>
+                <input type="file" id="fileInput" accept="image/jpeg,image/jpg,image/png,image/tiff" hidden>
+                <button class="btn btn-primary" id="selectFileBtn">选择图片</button>
+            </div>
+            <div class="message" id="message"></div>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>处理中...</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content" id="mainContent" style="display: none;">
+            <!-- Left Column: Preview & EXIF Info -->
+            <div class="left-column">
+                <section class="preview-section">
+                    <h2>📷 图片预览</h2>
+                    <div class="image-preview">
+                        <img id="previewImage" src="" alt="预览图片">
+                    </div>
+                    <div class="image-info" id="imageInfo"></div>
+                </section>
+
+                <!-- EXIF Display Section -->
+                <section class="exif-section">
+                    <h2>📋 原始 EXIF 信息</h2>
+                    <div class="exif-display" id="exifDisplay">
+                        <p class="no-data">暂无 EXIF 数据</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: EXIF Editor -->
+            <section class="editor-section">
+                <h2>编辑 EXIF 数据</h2>
+                <form id="exifForm" class="exif-form">
+                    <!-- Basic Information -->
+                    <div class="form-group">
+                        <h3>基本信息</h3>
+                        <div class="form-grid-3">
+                            <div class="form-row">
+                                <label for="make">相机制造商</label>
+                                <input type="text" id="make" name="make" placeholder="Canon">
+                            </div>
+                            <div class="form-row">
+                                <label for="model">相机型号</label>
+                                <input type="text" id="model" name="model" placeholder="EOS 5D Mark IV">
+                            </div>
+                            <div class="form-row">
+                                <label for="software">软件</label>
+                                <input type="text" id="software" name="software" placeholder="Adobe Photoshop">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Date and Time -->
+                    <div class="form-group">
+                        <h3>日期和时间</h3>
+                        <div class="form-grid">
+                            <div class="form-row">
+                                <label for="dateTime">修改日期</label>
+                                <input type="datetime-local" id="dateTime" name="dateTime">
+                            </div>
+                            <div class="form-row">
+                                <label for="dateTimeOriginal">拍摄日期</label>
+                                <input type="datetime-local" id="dateTimeOriginal" name="dateTimeOriginal">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Camera Settings -->
+                    <div class="form-group">
+                        <h3>相机设置</h3>
+                        <div class="form-grid">
+                            <div class="form-row">
+                                <label for="iso">ISO</label>
+                                <input type="number" id="iso" name="iso" placeholder="100">
+                            </div>
+                            <div class="form-row">
+                                <label for="fNumber">光圈 (F值)</label>
+                                <input type="number" id="fNumber" name="fNumber" step="0.1" placeholder="2.8">
+                            </div>
+                            <div class="form-row">
+                                <label for="focalLength">焦距 (mm)</label>
+                                <input type="number" id="focalLength" name="focalLength" placeholder="50">
+                            </div>
+                            <div class="form-row">
+                                <label for="exposureTime">曝光时间</label>
+                                <input type="text" id="exposureTime" name="exposureTime" placeholder="1/125">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Author Information & Description -->
+                    <div class="form-group">
+                        <h3>作者信息与描述</h3>
+                        <div class="form-grid">
+                            <div class="form-row">
+                                <label for="artist">摄影师</label>
+                                <input type="text" id="artist" name="artist" placeholder="摄影师姓名">
+                            </div>
+                            <div class="form-row">
+                                <label for="copyright">版权</label>
+                                <input type="text" id="copyright" name="copyright" placeholder="版权信息">
+                            </div>
+                            <div class="form-row">
+                                <label for="imageDescription">图片描述</label>
+                                <textarea id="imageDescription" name="imageDescription" rows="2" placeholder="图片描述"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <label for="userComment">用户备注</label>
+                                <textarea id="userComment" name="userComment" rows="2" placeholder="用户备注"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GPS Information -->
+                    <div class="form-group">
+                        <h3>🗺️ GPS 位置信息</h3>
+                        <div class="gps-container">
+                            <div class="gps-inputs">
+                                <div class="form-row">
+                                    <label for="gpsLatitude">纬度</label>
+                                    <input type="number" id="gpsLatitude" name="gpsLatitude" step="0.000001" placeholder="39.9042">
+                                    <small class="form-hint">-90 到 90</small>
+                                </div>
+                                <div class="form-row">
+                                    <label for="gpsLongitude">经度</label>
+                                    <input type="number" id="gpsLongitude" name="gpsLongitude" step="0.000001" placeholder="116.4074">
+                                    <small class="form-hint">-180 到 180</small>
+                                </div>
+                                <div class="form-row">
+                                    <label for="gpsAltitude">海拔 (米)</label>
+                                    <input type="number" id="gpsAltitude" name="gpsAltitude" step="0.1" placeholder="50.5">
+                                    <small class="form-hint">海平面高度</small>
+                                </div>
+                                <button type="button" class="btn btn-secondary" id="locateBtn">📍 使用当前位置</button>
+                            </div>
+                            <div class="gps-map-container">
+                                <div id="gpsMap" class="gps-map"></div>
+                                <small class="form-hint">💡 点击地图选择位置，或拖动标记调整</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output Options -->
+                    <div class="form-group">
+                        <h3>⚙️ 输出选项</h3>
+                        <div class="form-grid">
+                            <div class="form-row">
+                                <label for="lossless">
+                                    <input type="checkbox" id="lossless" name="lossless">
+                                    无损修改
+                                </label>
+                                <small class="form-hint">仅修改 EXIF，不重新压缩图片</small>
+                            </div>
+                            <div class="form-row" id="qualityRow">
+                                <label for="quality">JPEG 质量</label>
+                                <div class="quality-control">
+                                    <input type="range" id="quality" name="quality" min="1" max="100" value="95">
+                                    <span id="qualityValue">95</span>%
+                                </div>
+                                <small class="form-hint">1-100，数值越高质量越好</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="resetBtn">重置</button>
+                        <button type="submit" class="btn btn-primary" id="saveBtn">保存并下载</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </div>
+
+    <style>
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+    </style>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

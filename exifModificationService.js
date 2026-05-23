@@ -8,66 +8,59 @@ const piexif = require('piexifjs');
  * @param {string} imagePath - 原始图片路径
  * @param {Object} modifications - 要应用的 EXIF 修改
  * @param {Object} options - 处理选项
- * @param {boolean} options.lossless - 是否无损修改（不重新编码）
- * @param {number} options.quality - JPEG 质量（1-100，仅在非无损模式下有效）
+ * @param {boolean} options.lossless - 无损修改（仅 JPEG 输出有效）
+ * @param {number}  options.quality  - 输出质量 1-100
+ * @param {string}  options.format   - 输出格式: jpeg | png | webp | heic
  * @returns {Promise<string>} - 修改后图片的路径
  */
 async function modifyExif(imagePath, modifications, options = {}) {
   try {
-    // 读取原始图片
     const imageBuffer = fs.readFileSync(imagePath);
-    
-    // 获取图片数据为二进制格式
-    const imageData = imageBuffer.toString('binary');
-    
-    // 尝试获取现有的 EXIF 数据
-    let exifObj = {};
-    try {
-      const exifData = piexif.load(imageData);
-      exifObj = exifData;
-    } catch (e) {
-      // 没有现有的 EXIF 数据，创建新结构
-      exifObj = {
-        "0th": {},
-        "Exif": {},
-        "GPS": {},
-        "Interop": {},
-        "1st": {},
-        "thumbnail": null
-      };
-    }
-    
-    // 应用修改
-    applyModifications(exifObj, modifications);
-    
-    // 将 EXIF 对象转换为字节
-    const exifBytes = piexif.dump(exifObj);
-    
-    // 生成输出文件名
+    const { lossless = false, quality = 95, format = 'jpeg' } = options;
+    const validQuality = Math.max(1, Math.min(100, quality));
+    const isJpeg = imageBuffer[0] === 0xFF && imageBuffer[1] === 0xD8;
+
+    // 生成输出路径
     const ext = path.extname(imagePath);
     const basename = path.basename(imagePath, ext);
-    const outputPath = path.join('downloads', `modified_${basename}${ext}`);
-    
-    // 将 EXIF 数据插入图片
-    const newImageData = piexif.insert(exifBytes, imageData);
-    const newImageBuffer = Buffer.from(newImageData, 'binary');
-    
-    // 设置默认选项
-    const { lossless = false, quality = 95 } = options;
-    
-    if (lossless) {
-      // 无损修改：直接写入文件，不重新编码
-      fs.writeFileSync(outputPath, newImageBuffer);
-    } else {
-      // 有损修改：使用 sharp 重新编码，可以调整质量
-      const validQuality = Math.max(1, Math.min(100, quality)); // 确保质量在 1-100 范围内
-      
-      await sharp(newImageBuffer)
-        .withMetadata() // 保留输入图片里的 EXIF（包括刚写入的 GPS）
-        .jpeg({ quality: validQuality }) // 可调节的 JPEG 质量
-        .toFile(outputPath);
+    const outputPath = path.join('downloads', `modified_${basename}${formatToExtension(format)}`);
+
+    // piexifjs 只支持 JPEG；非 JPEG 先转成 JPEG 用于读写 EXIF
+    const jpegSource = isJpeg
+      ? imageBuffer
+      : await sharp(imageBuffer).jpeg({ quality: 95 }).toBuffer();
+
+    // 读取原始 EXIF（失败则新建空结构）
+    let exifObj = {};
+    try {
+      exifObj = piexif.load(jpegSource.toString('binary'));
+    } catch (e) {
+      exifObj = { '0th': {}, 'Exif': {}, 'GPS': {}, 'Interop': {}, '1st': {}, thumbnail: null };
     }
-    
+
+    // 应用修改
+    applyModifications(exifObj, modifications);
+
+    const exifBytes = piexif.dump(exifObj);
+
+    if (format === 'jpeg') {
+      // JPEG 输出：先让 sharp 处理图像质量，再用 piexifjs 注入 EXIF
+      // piexifjs 是最后一步，确保 sharp 的重编码不会覆盖 Exif 子IFD 字段
+      let baseJpeg;
+      if (lossless && isJpeg) {
+        baseJpeg = imageBuffer;
+      } else {
+        baseJpeg = await sharp(imageBuffer).jpeg({ quality: validQuality }).toBuffer();
+      }
+      const newImageData = piexif.insert(exifBytes, baseJpeg.toString('binary'));
+      fs.writeFileSync(outputPath, Buffer.from(newImageData, 'binary'));
+    } else {
+      // 非 JPEG 输出：将 EXIF 注入临时 JPEG，再用 sharp 转格式
+      const withExifData = piexif.insert(exifBytes, jpegSource.toString('binary'));
+      const pipeline = sharp(Buffer.from(withExifData, 'binary')).withMetadata();
+      await buildOutputPipeline(pipeline, format, validQuality).toFile(outputPath);
+    }
+
     return outputPath;
   } catch (error) {
     console.error('EXIF 修改错误:', error);
@@ -75,195 +68,144 @@ async function modifyExif(imagePath, modifications, options = {}) {
   }
 }
 
+function formatToExtension(format) {
+  const map = { jpeg: '.jpg', jpg: '.jpg', png: '.png', webp: '.webp', avif: '.avif', heif: '.avif', heic: '.avif' };
+  return map[format] || '.jpg';
+}
+
+function buildOutputPipeline(pipeline, format, quality) {
+  switch (format) {
+    case 'png':  return pipeline.png();
+    case 'webp': return pipeline.webp({ quality });
+    case 'avif':
+    case 'heif':
+    case 'heic': return pipeline.avif({ quality });
+    default:     return pipeline.jpeg({ quality });
+  }
+}
+
 /**
  * 将修改应用到 EXIF 对象
- * @param {Object} exifObj - EXIF 对象结构
- * @param {Object} modifications - 要应用的修改
  */
 function applyModifications(exifObj, modifications) {
-  // 字段名到 EXIF 标签的映射
   const tagMap = {
-    // 0th IFD (图像文件目录)
-    make: { ifd: '0th', tag: piexif.ImageIFD.Make },
-    model: { ifd: '0th', tag: piexif.ImageIFD.Model },
-    software: { ifd: '0th', tag: piexif.ImageIFD.Software },
-    orientation: { ifd: '0th', tag: piexif.ImageIFD.Orientation },
-    artist: { ifd: '0th', tag: piexif.ImageIFD.Artist },
-    copyright: { ifd: '0th', tag: piexif.ImageIFD.Copyright },
-    imageDescription: { ifd: '0th', tag: piexif.ImageIFD.ImageDescription },
-    
+    // 0th IFD
+    make:             { ifd: '0th',  tag: piexif.ImageIFD.Make },
+    model:            { ifd: '0th',  tag: piexif.ImageIFD.Model },
+    software:         { ifd: '0th',  tag: piexif.ImageIFD.Software },
+    orientation:      { ifd: '0th',  tag: piexif.ImageIFD.Orientation },
+    artist:           { ifd: '0th',  tag: piexif.ImageIFD.Artist },
+    copyright:        { ifd: '0th',  tag: piexif.ImageIFD.Copyright },
+    imageDescription: { ifd: '0th',  tag: piexif.ImageIFD.ImageDescription },
+
     // Exif IFD
-    dateTime: { ifd: '0th', tag: piexif.ImageIFD.DateTime },
+    dateTime:         { ifd: '0th',  tag: piexif.ImageIFD.DateTime },
     dateTimeOriginal: { ifd: 'Exif', tag: piexif.ExifIFD.DateTimeOriginal },
-    dateTimeDigitized: { ifd: 'Exif', tag: piexif.ExifIFD.DateTimeDigitized },
-    exposureTime: { ifd: 'Exif', tag: piexif.ExifIFD.ExposureTime },
-    fNumber: { ifd: 'Exif', tag: piexif.ExifIFD.FNumber },
-    iso: { ifd: 'Exif', tag: piexif.ExifIFD.ISOSpeedRatings },
-    focalLength: { ifd: 'Exif', tag: piexif.ExifIFD.FocalLength },
-    flash: { ifd: 'Exif', tag: piexif.ExifIFD.Flash },
-    userComment: { ifd: 'Exif', tag: piexif.ExifIFD.UserComment }
+    dateTimeDigitized:{ ifd: 'Exif', tag: piexif.ExifIFD.DateTimeDigitized },
+    exposureTime:     { ifd: 'Exif', tag: piexif.ExifIFD.ExposureTime },
+    fNumber:          { ifd: 'Exif', tag: piexif.ExifIFD.FNumber },
+    iso:              { ifd: 'Exif', tag: piexif.ExifIFD.ISOSpeedRatings },
+    focalLength:      { ifd: 'Exif', tag: piexif.ExifIFD.FocalLength },
+    flash:            { ifd: 'Exif', tag: piexif.ExifIFD.Flash },
+    userComment:      { ifd: 'Exif', tag: piexif.ExifIFD.UserComment },
+    lensModel:        { ifd: 'Exif', tag: piexif.ExifIFD.LensModel },
+    lensMake:         { ifd: 'Exif', tag: piexif.ExifIFD.LensMake },
+    focalLength35mm:  { ifd: 'Exif', tag: piexif.ExifIFD.FocalLengthIn35mmFilm },
+    exposureProgram:  { ifd: 'Exif', tag: piexif.ExifIFD.ExposureProgram },
+    meteringMode:     { ifd: 'Exif', tag: piexif.ExifIFD.MeteringMode },
+    whiteBalance:     { ifd: 'Exif', tag: piexif.ExifIFD.WhiteBalance },
+    exposureMode:     { ifd: 'Exif', tag: piexif.ExifIFD.ExposureMode },
+    sceneCaptureType: { ifd: 'Exif', tag: piexif.ExifIFD.SceneCaptureType },
+    digitalZoomRatio: { ifd: 'Exif', tag: piexif.ExifIFD.DigitalZoomRatio },
+    exposureBias:     { ifd: 'Exif', tag: piexif.ExifIFD.ExposureBiasValue }
   };
-  
-  // 应用每个修改
+
   Object.keys(modifications).forEach(key => {
     const value = modifications[key];
-    if (value === null || value === undefined || value === '') {
-      return; // 跳过空值
-    }
-    
+    if (value === null || value === undefined || value === '') return;
+
     const mapping = tagMap[key];
     if (mapping) {
-      const ifd = mapping.ifd;
-      const tag = mapping.tag;
-      
-      // 根据字段类型格式化值
-      let formattedValue = formatValueForExif(key, value);
-      
-      if (formattedValue !== null) {
-        exifObj[ifd][tag] = formattedValue;
+      const formatted = formatValueForExif(key, value);
+      if (formatted !== null) {
+        exifObj[mapping.ifd][mapping.tag] = formatted;
       }
     }
   });
-  
-  // 单独处理 GPS 数据
+
   if (modifications.gps) {
     applyGpsModifications(exifObj, modifications.gps);
   }
 }
 
-/**
- * 根据字段类型格式化 EXIF 值
- * @param {string} key - 字段名
- * @param {*} value - 要格式化的值
- * @returns {*} - 格式化后的值
- */
 function formatValueForExif(key, value) {
-  // 日期/时间字段需要特定格式: "YYYY:MM:DD HH:MM:SS"
-  if (key.includes('date') || key.includes('Date') || key.includes('Time')) {
+  // 只对真正的日期时间字段做格式转换，不能用 includes('Time') 否则会误匹配 exposureTime
+  if (key === 'dateTime' || key === 'dateTimeOriginal' || key === 'dateTimeDigitized') {
     return formatDateTimeForExif(value);
   }
-  
-  // 数值字段
-  if (key === 'fNumber' || key === 'focalLength') {
-    // 存储为有理数 [分子, 分母]
-    const num = parseFloat(value);
-    return [Math.round(num * 10), 10];
-  }
-  
-  if (key === 'iso') {
-    return parseInt(value);
-  }
-  
-  if (key === 'orientation') {
-    return parseInt(value);
-  }
-  
-  if (key === 'flash') {
-    return parseInt(value);
-  }
-  
   if (key === 'exposureTime') {
-    // 解析曝光时间，如 "1/125" 或 "2s"
     if (typeof value === 'string' && value.includes('/')) {
       const parts = value.split('/');
       return [parseInt(parts[0]), parseInt(parts[1])];
     }
-    const num = parseFloat(value);
-    return [Math.round(num * 1000), 1000];
+    return [Math.round(parseFloat(value) * 1000), 1000];
   }
-  
-  // 字符串字段
+  if (key === 'fNumber')         return [Math.round(parseFloat(value) * 100), 100];
+  if (key === 'focalLength')     return [Math.round(parseFloat(value) * 1000), 1000];
+  if (key === 'iso')             return parseInt(value);
+  if (key === 'orientation')     return parseInt(value);
+  if (key === 'flash')           return parseInt(value);
+  if (key === 'focalLength35mm') return parseInt(value);
+  if (['exposureProgram', 'meteringMode', 'whiteBalance', 'exposureMode', 'sceneCaptureType'].includes(key))
+    return parseInt(value);
+  if (key === 'digitalZoomRatio') return [Math.round(parseFloat(value) * 100), 100];
+  if (key === 'exposureBias')     return [Math.round(parseFloat(value) * 100), 100];
   return value.toString();
 }
 
-/**
- * 为 EXIF 格式化日期/时间值
- * @param {string} value - 日期/时间值
- * @returns {string} - 格式化后的日期/时间
- */
 function formatDateTimeForExif(value) {
   try {
-    // 如果已经是正确格式，直接返回
-    if (/^\d{4}:\d{2}:\d{2} \d{2}:\d{2}:\d{2}$/.test(value)) {
-      return value;
-    }
-    
-    // 尝试解析为日期
+    if (/^\d{4}:\d{2}:\d{2} \d{2}:\d{2}:\d{2}$/.test(value)) return value;
     const date = new Date(value);
-    if (isNaN(date.getTime())) {
-      return value; // 如果无法解析，返回原值
-    }
-    
-    // 格式化为 EXIF 日期: "YYYY:MM:DD HH:MM:SS"
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    const hours = String(date.getHours()).padStart(2, '0');
+    if (isNaN(date.getTime())) return value;
+    const year    = date.getFullYear();
+    const month   = String(date.getMonth() + 1).padStart(2, '0');
+    const day     = String(date.getDate()).padStart(2, '0');
+    const hours   = String(date.getHours()).padStart(2, '0');
     const minutes = String(date.getMinutes()).padStart(2, '0');
     const seconds = String(date.getSeconds()).padStart(2, '0');
-    
     return `${year}:${month}:${day} ${hours}:${minutes}:${seconds}`;
-  } catch (e) {
-    return value;
-  }
+  } catch (e) { return value; }
 }
 
-/**
- * 应用 GPS 修改
- * @param {Object} exifObj - EXIF 对象
- * @param {Object} gps - GPS 数据
- */
 function applyGpsModifications(exifObj, gps) {
-  // 确保 GPS IFD 存在
   exifObj.GPS = exifObj.GPS || {};
-  
   if (gps.latitude !== undefined && gps.longitude !== undefined) {
-    // 将十进制度数转换为度、分、秒
     const lat = convertToDegreesMinutesSeconds(gps.latitude, true);
     const lon = convertToDegreesMinutesSeconds(gps.longitude, false);
-    
-    exifObj.GPS[piexif.GPSIFD.GPSLatitude] = lat.dms;
-    exifObj.GPS[piexif.GPSIFD.GPSLatitudeRef] = lat.ref;
-    exifObj.GPS[piexif.GPSIFD.GPSLongitude] = lon.dms;
+    exifObj.GPS[piexif.GPSIFD.GPSLatitude]     = lat.dms;
+    exifObj.GPS[piexif.GPSIFD.GPSLatitudeRef]  = lat.ref;
+    exifObj.GPS[piexif.GPSIFD.GPSLongitude]    = lon.dms;
     exifObj.GPS[piexif.GPSIFD.GPSLongitudeRef] = lon.ref;
-    
+    exifObj.GPS[piexif.GPSIFD.GPSVersionID]    = [2, 3, 0, 0];
+    exifObj.GPS[piexif.GPSIFD.GPSMapDatum]     = 'WGS-84';
+    exifObj.GPS[piexif.GPSIFD.GPSStatus]       = 'A';
+    exifObj.GPS[piexif.GPSIFD.GPSMeasureMode]  = '3';
     if (gps.altitude !== undefined) {
-      // 使用整数有理数确保精度
-      exifObj.GPS[piexif.GPSIFD.GPSAltitude] = [
-        Math.round(Math.abs(gps.altitude) * 100),
-        100
-      ];
+      exifObj.GPS[piexif.GPSIFD.GPSAltitude]    = [Math.round(Math.abs(gps.altitude) * 100), 100];
       exifObj.GPS[piexif.GPSIFD.GPSAltitudeRef] = gps.altitude >= 0 ? 0 : 1;
     }
   }
 }
 
-/**
- * 将十进制度数转换为度、分、秒
- * @param {number} decimal - 十进制度数
- * @param {boolean} isLatitude - 纬度为 true，经度为 false
- * @returns {Object} - DMS 格式和参考方向
- */
 function convertToDegreesMinutesSeconds(decimal, isLatitude = true) {
   const absolute = Math.abs(decimal);
-  const degrees = Math.floor(absolute);
+  const degrees  = Math.floor(absolute);
   const minutesDecimal = (absolute - degrees) * 60;
-  const minutes = Math.floor(minutesDecimal);
-  const seconds = Math.round((minutesDecimal - minutes) * 60 * 100);
-  
-  let ref;
-  if (isLatitude) {
-    ref = decimal >= 0 ? 'N' : 'S';
-  } else {
-    ref = decimal >= 0 ? 'E' : 'W';
-  }
-  
-  return {
-    dms: [[degrees, 1], [minutes, 1], [seconds, 100]],
-    ref: ref
-  };
+  const minutes  = Math.floor(minutesDecimal);
+  const seconds  = Math.round((minutesDecimal - minutes) * 60 * 100);
+  const ref = isLatitude ? (decimal >= 0 ? 'N' : 'S') : (decimal >= 0 ? 'E' : 'W');
+  return { dms: [[degrees, 1], [minutes, 1], [seconds, 100]], ref };
 }
 
-module.exports = {
-  modifyExif
-};
+module.exports = { modifyExif };

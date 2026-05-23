@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"const m = require\\('./exifModificationService'\\); console.log\\('OK'\\);\")",
+      "Bash(node -e \"require\\('./server.js'\\)\")",
+      "Bash(curl -s http://localhost:3000/)",
+      "Bash(kill %1)",
+      "Bash(exit 0)",
+      "Bash(node -e \"const m = require\\('./exifModificationService'\\)\")",
+      "Bash(node -e \"const s = require\\('./server'\\)\")",
+      "Bash(taskkill /F /IM node.exe)",
+      "Bash(node server.js)",
+      "Bash(curl -s http://localhost:3000 -o /dev/null -w \"%{http_code}\")",
+      "WebSearch"
+    ]
+  }
+}

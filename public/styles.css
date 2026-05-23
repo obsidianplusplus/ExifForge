@@ -624,3 +624,195 @@ body {
 .exif-form::-webkit-scrollbar-thumb:hover {
     background: #764ba2;
 }
+
+/* ============================================================
+   设备预设
+   ============================================================ */
+.preset-group {
+    background: linear-gradient(135deg, #f0f4ff 0%, #f8f0ff 100%);
+    border-radius: 8px;
+    padding: 10px 12px 12px;
+    border: 1px solid #d4d8ff;
+}
+
+.preset-group h3 {
+    color: #5a67d8 !important;
+}
+
+.preset-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 8px;
+    align-items: end;
+    margin-top: 6px;
+}
+
+.preset-col {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.preset-col label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #555;
+}
+
+.preset-select {
+    width: 100%;
+    padding: 5px 7px;
+    border: 1px solid #c0c8f0;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-family: inherit;
+    background: white;
+    color: #333;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.preset-select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.15);
+}
+
+.preset-select:disabled {
+    background: #f0f0f0;
+    color: #aaa;
+    cursor: not-allowed;
+}
+
+.format-select {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #c0c8f0;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.format-select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.15);
+}
+
+.preset-btn-col {
+    justify-content: flex-end;
+}
+
+.btn-preset {
+    background: linear-gradient(135deg, #56ab2f 0%, #3a8a0f 100%);
+    color: white;
+    padding: 5px 14px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+
+.btn-preset:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(86, 171, 47, 0.4);
+}
+
+.btn-preset:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* 镜头型号字段跨满整行 */
+.lens-model-row {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 968px) {
+    .preset-row {
+        grid-template-columns: 1fr 1fr;
+    }
+    .preset-btn-col {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ============================================================
+   GPS 搜索
+   ============================================================ */
+.gps-search-row {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.gps-search-wrap {
+    display: flex;
+    gap: 6px;
+    margin-top: 3px;
+}
+
+.gps-search-wrap input {
+    flex: 1;
+    padding: 5px 8px;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+
+.gps-search-wrap input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+}
+
+.gps-search-results {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #c8c8d8;
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    list-style: none;
+    z-index: 9999;
+    max-height: 220px;
+    overflow-y: auto;
+    margin-top: 2px;
+}
+
+.gps-result-item {
+    padding: 7px 10px;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: #333;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.15s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.gps-result-item:last-child {
+    border-bottom: none;
+}
+
+.gps-result-item:hover {
+    background: #eef1ff;
+    color: #5a67d8;
+}
+
+.gps-result-none {
+    padding: 10px;
+    text-align: center;
+    color: #999;
+    font-size: 0.8rem;
+    font-style: italic;
+}

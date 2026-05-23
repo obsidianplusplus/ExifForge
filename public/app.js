@@ -1,8 +1,476 @@
+// ============================================================
+// 设备预设数据库（真实 EXIF 参数）
+// ============================================================
+const DEVICE_PRESETS = [
+  {
+    id: 'apple', brand: 'Apple',
+    models: [
+      {
+        id: 'iphone17promax', name: 'iPhone 17 Pro Max',
+        make: 'Apple', model: 'iPhone 17 Pro Max', software: '19.0',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 24mm',    focalLength: 6.765, focalLength35mm: 24,  fNumber: 1.78, iso: 32, exposureTime: '1/2000', lensMake: 'Apple', lensModel: 'iPhone 17 Pro Max back triple camera 6.765mm f/1.78', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 0.5x · 13mm', focalLength: 2.22,  focalLength35mm: 13,  fNumber: 2.2,  iso: 64, exposureTime: '1/1000', lensMake: 'Apple', lensModel: 'iPhone 17 Pro Max back triple camera 2.22mm f/2.2',  flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele5x',    name: '长焦 5x · 120mm',   focalLength: 9.0,   focalLength35mm: 120, fNumber: 2.8,  iso: 64, exposureTime: '1/1000', lensMake: 'Apple', lensModel: 'iPhone 17 Pro Max back triple camera 9mm f/2.8',      flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone16promax', name: 'iPhone 16 Pro Max',
+        make: 'Apple', model: 'iPhone 16 Pro Max', software: '18.3.2',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 24mm',    focalLength: 6.765, focalLength35mm: 24,  fNumber: 1.78, iso: 32, exposureTime: '1/2000', lensMake: 'Apple', lensModel: 'iPhone 16 Pro Max back triple camera 6.765mm f/1.78', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 0.5x · 13mm', focalLength: 2.22,  focalLength35mm: 13,  fNumber: 2.2,  iso: 64, exposureTime: '1/1000', lensMake: 'Apple', lensModel: 'iPhone 16 Pro Max back triple camera 2.22mm f/2.2',  flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele5x',    name: '长焦 5x · 120mm',   focalLength: 9.0,   focalLength35mm: 120, fNumber: 2.8,  iso: 64, exposureTime: '1/1000', lensMake: 'Apple', lensModel: 'iPhone 16 Pro Max back triple camera 9mm f/2.8',      flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone16pro', name: 'iPhone 16 Pro',
+        make: 'Apple', model: 'iPhone 16 Pro', software: '18.3.2',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 24mm',    focalLength: 6.765, focalLength35mm: 24,  fNumber: 1.78, iso: 32, exposureTime: '1/2000', lensMake: 'Apple', lensModel: 'iPhone 16 Pro back triple camera 6.765mm f/1.78', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 0.5x · 13mm', focalLength: 2.22,  focalLength35mm: 13,  fNumber: 2.2,  iso: 64, exposureTime: '1/1000', lensMake: 'Apple', lensModel: 'iPhone 16 Pro back triple camera 2.22mm f/2.2',  flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele5x',    name: '长焦 5x · 120mm',   focalLength: 9.0,   focalLength35mm: 120, fNumber: 2.8,  iso: 64, exposureTime: '1/1000', lensMake: 'Apple', lensModel: 'iPhone 16 Pro back triple camera 9mm f/2.8',      flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone15promax', name: 'iPhone 15 Pro Max',
+        make: 'Apple', model: 'iPhone 15 Pro Max', software: '18.3.2',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 24mm',    focalLength: 6.765, focalLength35mm: 24,  fNumber: 1.78, iso: 32, exposureTime: '1/2000', lensMake: 'Apple', lensModel: 'iPhone 15 Pro Max back triple camera 6.765mm f/1.78', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 0.5x · 13mm', focalLength: 2.22,  focalLength35mm: 13,  fNumber: 2.2,  iso: 64, exposureTime: '1/1000', lensMake: 'Apple', lensModel: 'iPhone 15 Pro Max back triple camera 2.22mm f/2.2',  flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele5x',    name: '长焦 5x · 120mm',   focalLength: 9.0,   focalLength35mm: 120, fNumber: 2.8,  iso: 64, exposureTime: '1/1000', lensMake: 'Apple', lensModel: 'iPhone 15 Pro Max back triple camera 9mm f/2.8',      flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone15pro', name: 'iPhone 15 Pro',
+        make: 'Apple', model: 'iPhone 15 Pro', software: '18.3.2',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 24mm',    focalLength: 6.765, focalLength35mm: 24,  fNumber: 1.78, iso: 32, exposureTime: '1/2000', lensMake: 'Apple', lensModel: 'iPhone 15 Pro back triple camera 6.765mm f/1.78', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 0.5x · 13mm', focalLength: 2.22,  focalLength35mm: 13,  fNumber: 2.2,  iso: 64, exposureTime: '1/1000', lensMake: 'Apple', lensModel: 'iPhone 15 Pro back triple camera 2.22mm f/2.2',  flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele3x',    name: '长焦 3x · 77mm',    focalLength: 7.7,   focalLength35mm: 77,  fNumber: 2.8,  iso: 50, exposureTime: '1/1250', lensMake: 'Apple', lensModel: 'iPhone 15 Pro back triple camera 7.7mm f/2.8',      flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone14promax', name: 'iPhone 14 Pro Max',
+        make: 'Apple', model: 'iPhone 14 Pro Max', software: '17.7.2',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 24mm',    focalLength: 5.7,  focalLength35mm: 24, fNumber: 1.78, iso: 50, exposureTime: '1/1000', lensMake: 'Apple', lensModel: 'iPhone 14 Pro Max back triple camera 5.7mm f/1.78', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 0.5x · 13mm', focalLength: 2.22, focalLength35mm: 13, fNumber: 2.2,  iso: 64, exposureTime: '1/1000', lensMake: 'Apple', lensModel: 'iPhone 14 Pro Max back triple camera 2.22mm f/2.2', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele3x',    name: '长焦 3x · 77mm',    focalLength: 7.7,  focalLength35mm: 77, fNumber: 2.8,  iso: 64, exposureTime: '1/500',  lensMake: 'Apple', lensModel: 'iPhone 14 Pro Max back triple camera 7.7mm f/2.8',  flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone14pro', name: 'iPhone 14 Pro',
+        make: 'Apple', model: 'iPhone 14 Pro', software: '17.7.2',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 24mm',    focalLength: 5.7,  focalLength35mm: 24, fNumber: 1.78, iso: 50, exposureTime: '1/1000', lensMake: 'Apple', lensModel: 'iPhone 14 Pro back triple camera 5.7mm f/1.78', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 0.5x · 13mm', focalLength: 2.22, focalLength35mm: 13, fNumber: 2.2,  iso: 64, exposureTime: '1/1000', lensMake: 'Apple', lensModel: 'iPhone 14 Pro back triple camera 2.22mm f/2.2', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele3x',    name: '长焦 3x · 77mm',    focalLength: 7.7,  focalLength35mm: 77, fNumber: 2.8,  iso: 64, exposureTime: '1/500',  lensMake: 'Apple', lensModel: 'iPhone 14 Pro back triple camera 7.7mm f/2.8',  flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone13promax', name: 'iPhone 13 Pro Max',
+        make: 'Apple', model: 'iPhone 13 Pro Max', software: '17.7.2',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 26mm',    focalLength: 5.1,  focalLength35mm: 26, fNumber: 1.5,  iso: 50, exposureTime: '1/1000', lensMake: 'Apple', lensModel: 'iPhone 13 Pro Max back triple camera 5.1mm f/1.5',  flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 0.5x · 13mm', focalLength: 1.55, focalLength35mm: 13, fNumber: 1.8,  iso: 50, exposureTime: '1/1000', lensMake: 'Apple', lensModel: 'iPhone 13 Pro Max back triple camera 1.55mm f/1.8', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele3x',    name: '长焦 3x · 77mm',    focalLength: 7.7,  focalLength35mm: 77, fNumber: 2.8,  iso: 64, exposureTime: '1/500',  lensMake: 'Apple', lensModel: 'iPhone 13 Pro Max back triple camera 7.7mm f/2.8',  flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone13pro', name: 'iPhone 13 Pro',
+        make: 'Apple', model: 'iPhone 13 Pro', software: '17.7.2',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 26mm',    focalLength: 5.1,  focalLength35mm: 26, fNumber: 1.5,  iso: 50, exposureTime: '1/1000', lensMake: 'Apple', lensModel: 'iPhone 13 Pro back triple camera 5.1mm f/1.5',  flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 0.5x · 13mm', focalLength: 1.55, focalLength35mm: 13, fNumber: 1.8,  iso: 50, exposureTime: '1/1000', lensMake: 'Apple', lensModel: 'iPhone 13 Pro back triple camera 1.55mm f/1.8', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele3x',    name: '长焦 3x · 77mm',    focalLength: 7.7,  focalLength35mm: 77, fNumber: 2.8,  iso: 64, exposureTime: '1/500',  lensMake: 'Apple', lensModel: 'iPhone 13 Pro back triple camera 7.7mm f/2.8',  flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone13', name: 'iPhone 13',
+        make: 'Apple', model: 'iPhone 13', software: '17.7.2',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 26mm',    focalLength: 5.1,  focalLength35mm: 26, fNumber: 1.6, iso: 50, exposureTime: '1/1000', lensMake: 'Apple', lensModel: 'iPhone 13 back dual wide camera 5.1mm f/1.6',  flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 0.5x · 13mm', focalLength: 1.55, focalLength35mm: 13, fNumber: 2.4, iso: 80, exposureTime: '1/500',  lensMake: 'Apple', lensModel: 'iPhone 13 back dual wide camera 1.55mm f/2.4', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone12promax', name: 'iPhone 12 Pro Max',
+        make: 'Apple', model: 'iPhone 12 Pro Max', software: '16.7.10',
+        lenses: [
+          { id: 'main',       name: '主摄 1x · 26mm',      focalLength: 5.1,  focalLength35mm: 26, fNumber: 1.6, iso: 64,  exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 12 Pro Max back triple camera 5.1mm f/1.6',  flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide',  name: '超广角 0.5x · 13mm',  focalLength: 1.55, focalLength35mm: 13, fNumber: 2.4, iso: 100, exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 12 Pro Max back triple camera 1.55mm f/2.4', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele2dot5x', name: '长焦 2.5x · 65mm',   focalLength: 6.5,  focalLength35mm: 65, fNumber: 2.2, iso: 64,  exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 12 Pro Max back triple camera 6.5mm f/2.2',  flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone12pro', name: 'iPhone 12 Pro',
+        make: 'Apple', model: 'iPhone 12 Pro', software: '16.7.10',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 26mm',    focalLength: 4.2,  focalLength35mm: 26, fNumber: 1.6, iso: 64,  exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 12 Pro back triple camera 4.2mm f/1.6',  flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 0.5x · 13mm', focalLength: 1.55, focalLength35mm: 13, fNumber: 2.4, iso: 100, exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 12 Pro back triple camera 1.55mm f/2.4', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele2x',    name: '长焦 2x · 52mm',    focalLength: 6.0,  focalLength35mm: 52, fNumber: 2.0, iso: 50,  exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 12 Pro back triple camera 6mm f/2.0',     flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone12', name: 'iPhone 12',
+        make: 'Apple', model: 'iPhone 12', software: '16.7.10',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 26mm',    focalLength: 4.2,  focalLength35mm: 26, fNumber: 1.6, iso: 64,  exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 12 back dual wide camera 4.2mm f/1.6',  flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 0.5x · 13mm', focalLength: 1.55, focalLength35mm: 13, fNumber: 2.4, iso: 100, exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 12 back dual wide camera 1.55mm f/2.4', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone11promax', name: 'iPhone 11 Pro Max',
+        make: 'Apple', model: 'iPhone 11 Pro Max', software: '16.7.10',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 26mm',    focalLength: 4.25, focalLength35mm: 26, fNumber: 1.8, iso: 64,  exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 11 Pro Max back triple camera 4.25mm f/1.8', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 0.5x · 13mm', focalLength: 1.54, focalLength35mm: 13, fNumber: 2.4, iso: 100, exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 11 Pro Max back triple camera 1.54mm f/2.4', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele2x',    name: '长焦 2x · 52mm',    focalLength: 6.0,  focalLength35mm: 52, fNumber: 2.0, iso: 50,  exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 11 Pro Max back triple camera 6mm f/2.0',    flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone11pro', name: 'iPhone 11 Pro',
+        make: 'Apple', model: 'iPhone 11 Pro', software: '16.7.10',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 26mm',    focalLength: 4.25, focalLength35mm: 26, fNumber: 1.8, iso: 64,  exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 11 Pro back triple camera 4.25mm f/1.8', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 0.5x · 13mm', focalLength: 1.54, focalLength35mm: 13, fNumber: 2.4, iso: 100, exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 11 Pro back triple camera 1.54mm f/2.4', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele2x',    name: '长焦 2x · 52mm',    focalLength: 6.0,  focalLength35mm: 52, fNumber: 2.0, iso: 50,  exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 11 Pro back triple camera 6mm f/2.0',    flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone11', name: 'iPhone 11',
+        make: 'Apple', model: 'iPhone 11', software: '16.7.10',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 26mm',    focalLength: 4.25, focalLength35mm: 26, fNumber: 1.8, iso: 64,  exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 11 back dual wide camera 4.25mm f/1.8', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 0.5x · 13mm', focalLength: 1.54, focalLength35mm: 13, fNumber: 2.4, iso: 100, exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 11 back dual wide camera 1.54mm f/2.4', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphonexsmax', name: 'iPhone XS Max',
+        make: 'Apple', model: 'iPhone XS Max', software: '16.7.10',
+        lenses: [
+          { id: 'main',   name: '主摄 1x · 26mm',  focalLength: 4.25, focalLength35mm: 26, fNumber: 1.8, iso: 25, exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone XS Max back dual camera 4.25mm f/1.8', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele2x', name: '长焦 2x · 52mm',  focalLength: 6.0,  focalLength35mm: 52, fNumber: 2.4, iso: 32, exposureTime: '1/250', lensMake: 'Apple', lensModel: 'iPhone XS Max back dual camera 6mm f/2.4',    flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphonexs', name: 'iPhone XS',
+        make: 'Apple', model: 'iPhone XS', software: '16.7.10',
+        lenses: [
+          { id: 'main',   name: '主摄 1x · 26mm',  focalLength: 4.25, focalLength35mm: 26, fNumber: 1.8, iso: 25, exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone XS back dual camera 4.25mm f/1.8', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele2x', name: '长焦 2x · 52mm',  focalLength: 6.0,  focalLength35mm: 52, fNumber: 2.4, iso: 32, exposureTime: '1/250', lensMake: 'Apple', lensModel: 'iPhone XS back dual camera 6mm f/2.4',    flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphonex', name: 'iPhone X',
+        make: 'Apple', model: 'iPhone X', software: '16.7.10',
+        lenses: [
+          { id: 'main',   name: '主摄 1x · 28mm',  focalLength: 4.0, focalLength35mm: 28, fNumber: 1.8, iso: 25, exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone X back dual camera 4mm f/1.8', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele2x', name: '长焦 2x · 57mm',  focalLength: 6.0, focalLength35mm: 57, fNumber: 2.4, iso: 32, exposureTime: '1/250', lensMake: 'Apple', lensModel: 'iPhone X back dual camera 6mm f/2.4',  flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone8plus', name: 'iPhone 8 Plus',
+        make: 'Apple', model: 'iPhone 8 Plus', software: '16.7.10',
+        lenses: [
+          { id: 'main',   name: '主摄 1x · 28mm',  focalLength: 3.99, focalLength35mm: 28, fNumber: 1.8, iso: 25, exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 8 Plus back dual camera 3.99mm f/1.8', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele2x', name: '长焦 2x · 57mm',  focalLength: 6.6,  focalLength35mm: 57, fNumber: 2.8, iso: 32, exposureTime: '1/250', lensMake: 'Apple', lensModel: 'iPhone 8 Plus back dual camera 6.6mm f/2.8', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone8', name: 'iPhone 8',
+        make: 'Apple', model: 'iPhone 8', software: '16.7.10',
+        lenses: [
+          { id: 'main', name: '主摄 1x · 28mm', focalLength: 3.99, focalLength35mm: 28, fNumber: 1.8, iso: 25, exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 8 back camera 3.99mm f/1.8', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone7plus', name: 'iPhone 7 Plus',
+        make: 'Apple', model: 'iPhone 7 Plus', software: '15.8.3',
+        lenses: [
+          { id: 'main',   name: '主摄 1x · 28mm',  focalLength: 3.99, focalLength35mm: 28, fNumber: 1.8, iso: 25, exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 7 Plus back dual camera 3.99mm f/1.8', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele2x', name: '长焦 2x · 57mm',  focalLength: 6.6,  focalLength35mm: 57, fNumber: 2.8, iso: 32, exposureTime: '1/250', lensMake: 'Apple', lensModel: 'iPhone 7 Plus back dual camera 6.6mm f/2.8', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone7', name: 'iPhone 7',
+        make: 'Apple', model: 'iPhone 7', software: '15.8.3',
+        lenses: [
+          { id: 'main', name: '主摄 1x · 28mm', focalLength: 3.99, focalLength35mm: 28, fNumber: 1.8, iso: 25, exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 7 back camera 3.99mm f/1.8', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone6splus', name: 'iPhone 6s Plus',
+        make: 'Apple', model: 'iPhone 6s Plus', software: '15.8.3',
+        lenses: [
+          { id: 'main', name: '主摄 1x · 29mm', focalLength: 4.15, focalLength35mm: 29, fNumber: 2.2, iso: 32, exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 6s Plus back camera 4.15mm f/2.2', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'iphone6s', name: 'iPhone 6s',
+        make: 'Apple', model: 'iPhone 6s', software: '15.8.3',
+        lenses: [
+          { id: 'main', name: '主摄 1x · 29mm', focalLength: 4.15, focalLength35mm: 29, fNumber: 2.2, iso: 32, exposureTime: '1/500', lensMake: 'Apple', lensModel: 'iPhone 6s back camera 4.15mm f/2.2', flash: 16, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'samsung', brand: 'Samsung',
+    models: [
+      {
+        id: 'galaxys25ultra', name: 'Galaxy S25 Ultra',
+        make: 'samsung', model: 'SM-S938B', software: 'One UI 7.0',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 23mm',    focalLength: 6.3, focalLength35mm: 23,  fNumber: 1.7,  iso: 50,  exposureTime: '1/2000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 0.6x · 13mm', focalLength: 2.1, focalLength35mm: 13,  fNumber: 1.9,  iso: 80,  exposureTime: '1/1000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele3x',    name: '长焦 3x · 70mm',    focalLength: 4.3, focalLength35mm: 70,  fNumber: 2.4,  iso: 80,  exposureTime: '1/1000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele5x',    name: '长焦 5x · 115mm',   focalLength: 7.4, focalLength35mm: 115, fNumber: 3.7,  iso: 100, exposureTime: '1/500',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'galaxys24ultra', name: 'Galaxy S24 Ultra',
+        make: 'samsung', model: 'SM-S928B', software: 'One UI 6.1.1',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 24mm',    focalLength: 6.4, focalLength35mm: 24,  fNumber: 1.7, iso: 50,  exposureTime: '1/2000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 0.6x · 13mm', focalLength: 1.7, focalLength35mm: 13,  fNumber: 1.9, iso: 80,  exposureTime: '1/1000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele3x',    name: '长焦 3x · 70mm',    focalLength: 4.3, focalLength35mm: 70,  fNumber: 2.4, iso: 80,  exposureTime: '1/1000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele5x',    name: '长焦 5x · 115mm',   focalLength: 7.4, focalLength35mm: 115, fNumber: 3.7, iso: 100, exposureTime: '1/500',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'galaxys23ultra', name: 'Galaxy S23 Ultra',
+        make: 'samsung', model: 'SM-S918B', software: 'One UI 5.1',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 23mm',    focalLength: 6.4,  focalLength35mm: 23,  fNumber: 1.7, iso: 50,  exposureTime: '1/2000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 13mm',      focalLength: 1.7,  focalLength35mm: 13,  fNumber: 2.2, iso: 100, exposureTime: '1/500',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele3x',    name: '长焦 3x · 70mm',    focalLength: 4.3,  focalLength35mm: 70,  fNumber: 2.4, iso: 80,  exposureTime: '1/1000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele10x',   name: '长焦 10x · 230mm',  focalLength: 14.2, focalLength35mm: 230, fNumber: 4.9, iso: 200, exposureTime: '1/250',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'galaxys23', name: 'Galaxy S23',
+        make: 'samsung', model: 'SM-S911B', software: 'One UI 5.1',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 24mm',    focalLength: 6.4, focalLength35mm: 24, fNumber: 1.8, iso: 50,  exposureTime: '1/2000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 13mm',      focalLength: 1.7, focalLength35mm: 13, fNumber: 2.2, iso: 100, exposureTime: '1/500',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele3x',    name: '长焦 3x · 66mm',    focalLength: 4.3, focalLength35mm: 66, fNumber: 2.4, iso: 80,  exposureTime: '1/1000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'galaxys22ultra', name: 'Galaxy S22 Ultra',
+        make: 'samsung', model: 'SM-S908B', software: 'One UI 4.1',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 23mm',    focalLength: 6.4,  focalLength35mm: 23,  fNumber: 1.8, iso: 50,  exposureTime: '1/2000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 13mm',      focalLength: 1.7,  focalLength35mm: 13,  fNumber: 2.2, iso: 100, exposureTime: '1/500',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele3x',    name: '长焦 3x · 70mm',    focalLength: 4.3,  focalLength35mm: 70,  fNumber: 2.4, iso: 80,  exposureTime: '1/1000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele10x',   name: '长焦 10x · 230mm',  focalLength: 14.2, focalLength35mm: 230, fNumber: 4.9, iso: 200, exposureTime: '1/250',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'galaxys21ultra', name: 'Galaxy S21 Ultra',
+        make: 'samsung', model: 'SM-G998B', software: 'One UI 3.1',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 24mm',    focalLength: 6.4,  focalLength35mm: 24,  fNumber: 1.8, iso: 50,  exposureTime: '1/2000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 13mm',      focalLength: 1.7,  focalLength35mm: 13,  fNumber: 2.2, iso: 100, exposureTime: '1/500',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele3x',    name: '长焦 3x · 72mm',    focalLength: 4.3,  focalLength35mm: 72,  fNumber: 2.4, iso: 80,  exposureTime: '1/1000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele10x',   name: '长焦 10x · 240mm',  focalLength: 14.2, focalLength35mm: 240, fNumber: 4.9, iso: 200, exposureTime: '1/250',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'galaxynote20ultra', name: 'Galaxy Note20 Ultra',
+        make: 'samsung', model: 'SM-N986B', software: 'One UI 2.5',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 26mm',    focalLength: 5.4,  focalLength35mm: 26,  fNumber: 1.8, iso: 50,  exposureTime: '1/2000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 13mm',      focalLength: 1.7,  focalLength35mm: 13,  fNumber: 2.2, iso: 100, exposureTime: '1/500',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele5x',    name: '潜望长焦 5x · 120mm', focalLength: 7.8, focalLength35mm: 120, fNumber: 3.0, iso: 100, exposureTime: '1/500',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'google', brand: 'Google',
+    models: [
+      {
+        id: 'pixel9pro', name: 'Pixel 9 Pro',
+        make: 'Google', model: 'Pixel 9 Pro', software: 'Android 15',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 25mm',   focalLength: 7.0,  focalLength35mm: 25,  fNumber: 1.68, iso: 50, exposureTime: '1/2000', lensModel: 'rear main camera',      flash: 0, exposureProgram: 2, meteringMode: 3, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 12mm',     focalLength: 2.2,  focalLength35mm: 12,  fNumber: 1.7,  iso: 64, exposureTime: '1/1000', lensModel: 'rear ultrawide camera', flash: 0, exposureProgram: 2, meteringMode: 3, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele5x',    name: '长焦 5x · 122mm',  focalLength: 8.8,  focalLength35mm: 122, fNumber: 2.8,  iso: 80, exposureTime: '1/1000', lensModel: 'rear telephoto camera', flash: 0, exposureProgram: 2, meteringMode: 3, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'pixel8pro', name: 'Pixel 8 Pro',
+        make: 'Google', model: 'Pixel 8 Pro', software: 'Android 14',
+        lenses: [
+          { id: 'main',      name: '主摄 1x · 24mm',   focalLength: 6.8,  focalLength35mm: 24,  fNumber: 1.68, iso: 50, exposureTime: '1/2000', lensModel: 'rear main camera',      flash: 0, exposureProgram: 2, meteringMode: 3, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 12mm',     focalLength: 1.76, focalLength35mm: 12,  fNumber: 1.95, iso: 80, exposureTime: '1/1000', lensModel: 'rear ultrawide camera', flash: 0, exposureProgram: 2, meteringMode: 3, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele5x',    name: '长焦 5x · 120mm',  focalLength: 8.0,  focalLength35mm: 120, fNumber: 2.8,  iso: 80, exposureTime: '1/1000', lensModel: 'rear telephoto camera', flash: 0, exposureProgram: 2, meteringMode: 3, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'xiaomi', brand: 'Xiaomi',
+    models: [
+      {
+        id: 'xiaomi15ultra', name: 'Xiaomi 15 Ultra',
+        make: 'Xiaomi', model: 'Xiaomi 15 Ultra', software: 'HyperOS 2.0',
+        lenses: [
+          { id: 'main',      name: '主摄 Summilux · 23mm', focalLength: 6.3, focalLength35mm: 23,  fNumber: 1.63, iso: 50,  exposureTime: '1/2000', lensMake: 'LEICA', lensModel: 'LEICA SUMMILUX-M 1:1.63/23 ASPH.',    flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 12mm',         focalLength: 1.9, focalLength35mm: 12,  fNumber: 1.8,  iso: 80,  exposureTime: '1/1000', lensModel: '',                                                      flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele3x',    name: '长焦 3.2x · 73mm',     focalLength: 4.6, focalLength35mm: 73,  fNumber: 1.8,  iso: 64,  exposureTime: '1/1000', lensModel: '',                                                      flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele5x',    name: '长焦 5x · 120mm',      focalLength: 7.7, focalLength35mm: 120, fNumber: 2.5,  iso: 100, exposureTime: '1/500',  lensModel: '',                                                      flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'xiaomi14ultra', name: 'Xiaomi 14 Ultra',
+        make: 'Xiaomi', model: 'Xiaomi 14 Ultra', software: 'HyperOS 1.0',
+        lenses: [
+          { id: 'main',      name: '主摄 Summilux · 23mm', focalLength: 6.3, focalLength35mm: 23,  fNumber: 1.63, iso: 50,  exposureTime: '1/2000', lensMake: 'LEICA', lensModel: 'LEICA SUMMILUX-M 1:1.63/23 ASPH.',    flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 12mm',         focalLength: 1.9, focalLength35mm: 12,  fNumber: 1.8,  iso: 80,  exposureTime: '1/1000', lensModel: '',                                                      flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele3x',    name: '长焦 3.2x · 75mm',     focalLength: 4.7, focalLength35mm: 75,  fNumber: 1.8,  iso: 64,  exposureTime: '1/1000', lensModel: '',                                                      flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele5x',    name: '长焦 5x · 120mm',      focalLength: 7.8, focalLength35mm: 120, fNumber: 2.5,  iso: 100, exposureTime: '1/500',  lensModel: '',                                                      flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'huawei', brand: 'Huawei',
+    models: [
+      {
+        id: 'pura70ultra', name: 'Pura 70 Ultra',
+        make: 'HUAWEI', model: 'BVL-AN00', software: 'HarmonyOS 4.2',
+        lenses: [
+          { id: 'main',      name: '主摄 Summilux · 23mm', focalLength: 5.9,  focalLength35mm: 23,  fNumber: 1.67, iso: 50,  exposureTime: '1/2000', lensMake: 'LEICA', lensModel: 'LEICA SUMMILUX-M 1:1.67/23 ASPH.', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 13mm',         focalLength: 1.7,  focalLength35mm: 13,  fNumber: 2.2,  iso: 100, exposureTime: '1/500',  lensModel: '',                                                 flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele3x',    name: '长焦 3.5x · 80mm',     focalLength: 4.7,  focalLength35mm: 80,  fNumber: 2.1,  iso: 80,  exposureTime: '1/1000', lensModel: '',                                                 flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'periscope', name: '潜望长焦 10x · 230mm',  focalLength: 14.3, focalLength35mm: 230, fNumber: 3.5,  iso: 200, exposureTime: '1/250',  lensModel: '',                                                 flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'mate60pro', name: 'Mate 60 Pro',
+        make: 'HUAWEI', model: 'BRA-AL00', software: 'HarmonyOS 4.0',
+        lenses: [
+          { id: 'main',      name: '主摄 · 23mm',          focalLength: 5.4,  focalLength35mm: 23,  fNumber: 1.7, iso: 50,  exposureTime: '1/2000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 13mm',         focalLength: 1.7,  focalLength35mm: 13,  fNumber: 2.2, iso: 100, exposureTime: '1/500',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'periscope', name: '潜望长焦 10x · 230mm',  focalLength: 14.3, focalLength35mm: 230, fNumber: 3.5, iso: 200, exposureTime: '1/250',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'oneplus', brand: 'OnePlus',
+    models: [
+      {
+        id: 'oneplus13', name: 'OnePlus 13',
+        make: 'OnePlus', model: 'CPH2655', software: 'OxygenOS 15.0',
+        lenses: [
+          { id: 'main',      name: '主摄 Hasselblad · 23mm', focalLength: 6.0, focalLength35mm: 23, fNumber: 1.6, iso: 64,  exposureTime: '1/2000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 14mm',           focalLength: 2.4, focalLength35mm: 14, fNumber: 2.0, iso: 100, exposureTime: '1/500',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele3x',    name: '长焦 3x · 70mm',         focalLength: 4.5, focalLength35mm: 70, fNumber: 2.6, iso: 100, exposureTime: '1/500',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'vivo', brand: 'vivo',
+    models: [
+      {
+        id: 'vivox200ultra', name: 'X200 Ultra',
+        make: 'vivo', model: 'V2401A', software: 'OriginOS 5.0',
+        lenses: [
+          { id: 'main',      name: '主摄 Zeiss · 23mm',    focalLength: 5.9,  focalLength35mm: 23,  fNumber: 1.57, iso: 50,  exposureTime: '1/2000', lensMake: 'ZEISS', lensModel: 'ZEISS Vario-Tessar T* 1:1.57/23', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 14mm',         focalLength: 2.2,  focalLength35mm: 14,  fNumber: 2.0,  iso: 100, exposureTime: '1/500',  lensModel: '',                                               flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele200',   name: '潜望长焦 · 200mm',      focalLength: 13.0, focalLength35mm: 200, fNumber: 2.67, iso: 100, exposureTime: '1/500',  lensModel: '',                                               flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'vivox90proplusx', name: 'X90 Pro+',
+        make: 'vivo', model: 'V2227A', software: 'OriginOS 4.0',
+        lenses: [
+          { id: 'main',      name: '主摄 Zeiss 1" · 23mm',  focalLength: 7.27, focalLength35mm: 23,  fNumber: 1.75, iso: 50,  exposureTime: '1/2000', lensMake: 'ZEISS', lensModel: 'ZEISS Vario-Tessar T* 1:1.75/23', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 14mm',          focalLength: 2.2,  focalLength35mm: 14,  fNumber: 2.2,  iso: 80,  exposureTime: '1/1000', lensModel: '',                                               flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele50mm',  name: '人像 2.2x · 50mm',      focalLength: 3.4,  focalLength35mm: 50,  fNumber: 1.75, iso: 50,  exposureTime: '1/1000', lensMake: 'ZEISS', lensModel: 'ZEISS Sonnar T* 1:1.75/50',      flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele90mm',  name: '潜望长焦 5x · 90mm',    focalLength: 5.8,  focalLength35mm: 90,  fNumber: 2.8,  iso: 80,  exposureTime: '1/500',  lensModel: '',                                               flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'vivox80pro', name: 'X80 Pro',
+        make: 'vivo', model: 'V2186A', software: 'OriginOS 3.0',
+        lenses: [
+          { id: 'main',      name: '主摄 Zeiss · 23mm',     focalLength: 4.1,  focalLength35mm: 23,  fNumber: 1.57, iso: 50,  exposureTime: '1/2000', lensMake: 'ZEISS', lensModel: 'ZEISS Vario-Tessar T* 1:1.57/23', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 14mm',          focalLength: 2.2,  focalLength35mm: 14,  fNumber: 2.2,  iso: 80,  exposureTime: '1/1000', lensModel: '',                                               flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele50mm',  name: '人像 2x · 50mm',        focalLength: 3.4,  focalLength35mm: 50,  fNumber: 1.85, iso: 64,  exposureTime: '1/1000', lensMake: 'ZEISS', lensModel: 'ZEISS Sonnar T* 1:1.85/50',      flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele125mm', name: '潜望长焦 5x · 125mm',   focalLength: 8.3,  focalLength35mm: 125, fNumber: 3.4,  iso: 100, exposureTime: '1/500',  lensModel: '',                                               flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'vivox70proplusx', name: 'X70 Pro+',
+        make: 'vivo', model: 'V2145A', software: 'OriginOS 2.0',
+        lenses: [
+          { id: 'main',      name: '主摄 Zeiss · 23mm',     focalLength: 4.1,  focalLength35mm: 23,  fNumber: 1.57, iso: 64,  exposureTime: '1/2000', lensMake: 'ZEISS', lensModel: 'ZEISS Vario-Tessar T* 1:1.57/23', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 14mm',          focalLength: 2.2,  focalLength35mm: 14,  fNumber: 2.2,  iso: 80,  exposureTime: '1/1000', lensModel: '',                                               flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele50mm',  name: '人像 2x · 50mm',        focalLength: 3.4,  focalLength35mm: 50,  fNumber: 1.85, iso: 64,  exposureTime: '1/1000', lensMake: 'ZEISS', lensModel: 'ZEISS Sonnar T* 1:1.85/50',      flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele125mm', name: '潜望长焦 5x · 125mm',   focalLength: 8.3,  focalLength35mm: 125, fNumber: 3.4,  iso: 100, exposureTime: '1/500',  lensModel: '',                                               flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'oppo', brand: 'OPPO',
+    models: [
+      {
+        id: 'findx8pro', name: 'Find X8 Pro',
+        make: 'OPPO', model: 'PFFM10', software: 'ColorOS 15',
+        lenses: [
+          { id: 'main',      name: '主摄 · 23mm',     focalLength: 6.0, focalLength35mm: 23,  fNumber: 1.6, iso: 64,  exposureTime: '1/2000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 15mm',   focalLength: 2.0, focalLength35mm: 15,  fNumber: 2.2, iso: 100, exposureTime: '1/500',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele3x',    name: '长焦 3x · 73mm',  focalLength: 4.6, focalLength35mm: 73,  fNumber: 2.6, iso: 100, exposureTime: '1/500',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele6x',    name: '长焦 6x · 135mm', focalLength: 8.5, focalLength35mm: 135, fNumber: 3.0, iso: 200, exposureTime: '1/250',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'findx7ultra', name: 'Find X7 Ultra',
+        make: 'OPPO', model: 'PHZ110', software: 'ColorOS 14.0',
+        lenses: [
+          { id: 'main',      name: '主摄 1" · 23mm',   focalLength: 5.9, focalLength35mm: 23,  fNumber: 1.67, iso: 50,  exposureTime: '1/2000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 14mm',    focalLength: 2.0, focalLength35mm: 14,  fNumber: 2.0,  iso: 80,  exposureTime: '1/1000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele3x',    name: '潜望长焦 3x · 73mm', focalLength: 4.6, focalLength35mm: 73, fNumber: 2.6, iso: 80,  exposureTime: '1/1000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele6x',    name: '长焦 6x · 135mm',  focalLength: 8.5, focalLength35mm: 135, fNumber: 2.6,  iso: 200, exposureTime: '1/250',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'findx6pro', name: 'Find X6 Pro',
+        make: 'OPPO', model: 'PGEM10', software: 'ColorOS 13.0',
+        lenses: [
+          { id: 'main',      name: '主摄 1" · 23mm',      focalLength: 5.9, focalLength35mm: 23, fNumber: 1.7,  iso: 50,  exposureTime: '1/2000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 13mm',        focalLength: 1.7, focalLength35mm: 13, fNumber: 2.2,  iso: 100, exposureTime: '1/500',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele3x',    name: '潜望长焦 3x · 72mm',   focalLength: 4.4, focalLength35mm: 72, fNumber: 2.35, iso: 80,  exposureTime: '1/1000', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      },
+      {
+        id: 'findx5pro', name: 'Find X5 Pro',
+        make: 'OPPO', model: 'PGBM10', software: 'ColorOS 12.1',
+        lenses: [
+          { id: 'main',      name: '主摄 · 23mm',    focalLength: 4.2, focalLength35mm: 23, fNumber: 1.7,  iso: 64,  exposureTime: '1/500', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'ultrawide', name: '超广角 · 14mm',  focalLength: 2.0, focalLength35mm: 14, fNumber: 2.2,  iso: 100, exposureTime: '1/500', lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 },
+          { id: 'tele2dot3x', name: '长焦 2.3x · 52mm', focalLength: 3.2, focalLength35mm: 52, fNumber: 2.4, iso: 64, exposureTime: '1/500',  lensModel: '', flash: 0, exposureProgram: 2, meteringMode: 5, whiteBalance: 0, exposureMode: 0, sceneCaptureType: 0, digitalZoomRatio: 1.0 }
+        ]
+      }
+    ]
+  }
+];
+
+// ============================================================
 // 全局状态
 let currentImageData = null;
 let originalExifData = null;
 let gpsMap = null;
 let gpsMarker = null;
+let currentPresetMetadata = null; // 设备预设的隐藏元数据
 
 // DOM 元素
 const uploadArea = document.getElementById('uploadArea');
@@ -240,7 +708,7 @@ class FileUploadComponent {
 
     validateFile(file) {
         const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/tiff'];
-        const maxSize = 10 * 1024 * 1024; // 10MB
+        const maxSize = 50 * 1024 * 1024; // 50MB
 
         if (!allowedTypes.includes(file.type)) {
             showMessage('error', '不支持的文件格式。请上传 JPEG、PNG 或 TIFF 图片。');
@@ -248,7 +716,7 @@ class FileUploadComponent {
         }
 
         if (file.size > maxSize) {
-            showMessage('error', '文件太大。最大支持 10MB。');
+            showMessage('error', '文件太大。最大支持 50MB。');
             return false;
         }
 
@@ -300,21 +768,19 @@ class FileUploadComponent {
 // 输出选项设置
 function setupOutputOptions() {
     const losslessCheckbox = document.getElementById('lossless');
-    const qualitySlider = document.getElementById('quality');
-    const qualityValue = document.getElementById('qualityValue');
-    const qualityRow = document.getElementById('qualityRow');
-    
-    if (!losslessCheckbox || !qualitySlider || !qualityValue || !qualityRow) {
-        return;
-    }
-    
-    // 质量滑块值更新
+    const qualitySlider    = document.getElementById('quality');
+    const qualityValue     = document.getElementById('qualityValue');
+    const qualityRow       = document.getElementById('qualityRow');
+    const losslessRow      = document.getElementById('losslessRow');
+    const formatSelect     = document.getElementById('outputFormat');
+
+    if (!losslessCheckbox || !qualitySlider || !qualityValue || !qualityRow) return;
+
     qualitySlider.addEventListener('input', () => {
         qualityValue.textContent = qualitySlider.value;
     });
-    
-    // 无损选项切换
-    losslessCheckbox.addEventListener('change', () => {
+
+    function applyLosslessState() {
         if (losslessCheckbox.checked) {
             qualityRow.style.opacity = '0.5';
             qualityRow.style.pointerEvents = 'none';
@@ -322,7 +788,30 @@ function setupOutputOptions() {
             qualityRow.style.opacity = '1';
             qualityRow.style.pointerEvents = 'auto';
         }
-    });
+    }
+
+    losslessCheckbox.addEventListener('change', applyLosslessState);
+
+    if (formatSelect) {
+        formatSelect.addEventListener('change', () => {
+            const fmt = formatSelect.value;
+            if (fmt === 'png') {
+                // PNG 天然无损，隐藏两个选项
+                losslessRow.style.display = 'none';
+                qualityRow.style.display  = 'none';
+            } else if (fmt === 'jpeg') {
+                losslessRow.style.display = '';
+                qualityRow.style.display  = '';
+                applyLosslessState();
+            } else {
+                // webp / heic：只有质量滑块
+                losslessRow.style.display  = 'none';
+                qualityRow.style.display   = '';
+                qualityRow.style.opacity   = '1';
+                qualityRow.style.pointerEvents = 'auto';
+            }
+        });
+    }
 }
 
 // 初始化上传组件
@@ -386,9 +875,255 @@ function setupMapVisibilityObserver() {
     observer.observe(mapContainer);
 }
 
+// ============================================================
+// 设备预设 UI 逻辑
+// ============================================================
+
+function initPresetSelector() {
+    const brandSelect = document.getElementById('presetBrand');
+    const modelSelect = document.getElementById('presetModel');
+    const lensSelect = document.getElementById('presetLens');
+    const applyBtn = document.getElementById('applyPresetBtn');
+    if (!brandSelect) return;
+
+    // 填充品牌列表
+    DEVICE_PRESETS.forEach(b => {
+        const opt = document.createElement('option');
+        opt.value = b.id;
+        opt.textContent = b.brand;
+        brandSelect.appendChild(opt);
+    });
+
+    brandSelect.addEventListener('change', () => {
+        const brandId = brandSelect.value;
+        // 重置下级
+        modelSelect.innerHTML = '<option value="">选择型号...</option>';
+        lensSelect.innerHTML = '<option value="">选择镜头...</option>';
+        modelSelect.disabled = true;
+        lensSelect.disabled = true;
+        applyBtn.disabled = true;
+
+        if (!brandId) return;
+        const brand = DEVICE_PRESETS.find(b => b.id === brandId);
+        if (!brand) return;
+
+        brand.models.forEach(m => {
+            const opt = document.createElement('option');
+            opt.value = m.id;
+            opt.textContent = m.name;
+            modelSelect.appendChild(opt);
+        });
+        modelSelect.disabled = false;
+    });
+
+    modelSelect.addEventListener('change', () => {
+        const brandId = brandSelect.value;
+        const modelId = modelSelect.value;
+        lensSelect.innerHTML = '<option value="">选择镜头...</option>';
+        lensSelect.disabled = true;
+        applyBtn.disabled = true;
+
+        if (!modelId) return;
+        const brand = DEVICE_PRESETS.find(b => b.id === brandId);
+        if (!brand) return;
+        const model = brand.models.find(m => m.id === modelId);
+        if (!model) return;
+
+        model.lenses.forEach(l => {
+            const opt = document.createElement('option');
+            opt.value = l.id;
+            opt.textContent = l.name;
+            lensSelect.appendChild(opt);
+        });
+        lensSelect.disabled = false;
+    });
+
+    lensSelect.addEventListener('change', () => {
+        applyBtn.disabled = !lensSelect.value;
+    });
+
+    applyBtn.addEventListener('click', () => {
+        applyDevicePreset(brandSelect.value, modelSelect.value, lensSelect.value);
+    });
+}
+
+function applyDevicePreset(brandId, modelId, lensId) {
+    const brand = DEVICE_PRESETS.find(b => b.id === brandId);
+    if (!brand) return;
+    const model = brand.models.find(m => m.id === modelId);
+    if (!model) return;
+    const lens = model.lenses.find(l => l.id === lensId);
+    if (!lens) return;
+
+    // 填充可见表单字段
+    document.getElementById('make').value = model.make;
+    document.getElementById('model').value = model.model;
+    document.getElementById('software').value = model.software;
+    document.getElementById('focalLength').value = lens.focalLength;
+    document.getElementById('focalLength35mm').value = lens.focalLength35mm;
+    document.getElementById('fNumber').value = lens.fNumber;
+    document.getElementById('lensModel').value = lens.lensModel || '';
+    if (lens.iso !== undefined) document.getElementById('iso').value = lens.iso;
+    if (lens.exposureTime !== undefined) document.getElementById('exposureTime').value = lens.exposureTime;
+
+    // 如果表单有 flash 字段，也填充
+    const flashEl = document.getElementById('flash');
+    if (flashEl) flashEl.value = lens.flash !== undefined ? lens.flash : 0;
+
+    // 存储隐藏元数据（提交时一并发送）
+    currentPresetMetadata = {
+        lensMake: lens.lensMake || undefined,
+        flash: lens.flash !== undefined ? lens.flash : 0,
+        exposureProgram: lens.exposureProgram,
+        meteringMode: lens.meteringMode,
+        whiteBalance: lens.whiteBalance,
+        exposureMode: lens.exposureMode,
+        sceneCaptureType: lens.sceneCaptureType,
+        digitalZoomRatio: lens.digitalZoomRatio !== undefined ? lens.digitalZoomRatio : 1.0,
+        exposureBias: 0
+    };
+
+    // 删除空字符串值
+    Object.keys(currentPresetMetadata).forEach(k => {
+        if (currentPresetMetadata[k] === '' || currentPresetMetadata[k] === undefined) {
+            delete currentPresetMetadata[k];
+        }
+    });
+
+    showMessage('success', `已应用预设：${model.name} · ${lens.name}`);
+}
+
+// ============================================================
+// GPS 地点搜索
+// ============================================================
+
+function initGPSSearch() {
+    const searchInput  = document.getElementById('gpsSearch');
+    const searchBtn    = document.getElementById('gpsSearchBtn');
+    const resultsList  = document.getElementById('gpsSearchResults');
+    if (!searchInput) return;
+
+    let searchTimer = null;
+
+    function hideResults() {
+        resultsList.innerHTML = '';
+        resultsList.style.display = 'none';
+    }
+
+    function showResults(results) {
+        resultsList.innerHTML = '';
+        if (!results || results.length === 0) {
+            const li = document.createElement('li');
+            li.className = 'gps-result-none';
+            li.textContent = '未找到相关地点';
+            resultsList.appendChild(li);
+            resultsList.style.display = 'block';
+            return;
+        }
+        results.forEach(r => {
+            const li = document.createElement('li');
+            li.className = 'gps-result-item';
+            // 显示前两段地名，截断超长内容
+            const parts = r.display_name.split(', ');
+            const shortName = parts.slice(0, 3).join(', ');
+            const fullName  = r.display_name;
+            li.textContent = shortName;
+            li.title = fullName;
+            li.addEventListener('click', () => {
+                const lat = parseFloat(r.lat);
+                const lng = parseFloat(r.lon);
+                document.getElementById('gpsLatitude').value  = lat.toFixed(6);
+                document.getElementById('gpsLongitude').value = lng.toFixed(6);
+                if (window.gpsMapComponent) {
+                    window.gpsMapComponent.setLocation(lat, lng);
+                }
+                searchInput.value = parts.slice(0, 2).join(', ');
+                hideResults();
+                showMessage('success', `已定位：${shortName}`);
+            });
+            resultsList.appendChild(li);
+        });
+        resultsList.style.display = 'block';
+    }
+
+    async function doSearch() {
+        const query = searchInput.value.trim();
+        if (!query) { hideResults(); return; }
+
+        // 直接输入坐标（支持中英文逗号）
+        const coordMatch = query.match(/^(-?\d+\.?\d*)\s*[,，]\s*(-?\d+\.?\d*)$/);
+        if (coordMatch) {
+            const lat = parseFloat(coordMatch[1]);
+            const lng = parseFloat(coordMatch[2]);
+            if (lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+                document.getElementById('gpsLatitude').value  = lat.toFixed(6);
+                document.getElementById('gpsLongitude').value = lng.toFixed(6);
+                if (window.gpsMapComponent) {
+                    window.gpsMapComponent.setLocation(lat, lng);
+                }
+                hideResults();
+                showMessage('success', `已设置坐标：${lat.toFixed(6)}, ${lng.toFixed(6)}`);
+                return;
+            }
+        }
+
+        const origText = searchBtn.textContent;
+        searchBtn.textContent = '...';
+        searchBtn.disabled = true;
+        try {
+            const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=6&accept-language=zh-CN,zh,en`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('network');
+            const data = await res.json();
+            showResults(data);
+        } catch {
+            showResults([]);
+        } finally {
+            searchBtn.textContent = origText;
+            searchBtn.disabled = false;
+        }
+    }
+
+    // 输入 600ms 后自动触发搜索
+    searchInput.addEventListener('input', () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(doSearch, 600);
+    });
+
+    searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); clearTimeout(searchTimer); doSearch(); }
+        if (e.key === 'Escape') hideResults();
+    });
+
+    searchBtn.addEventListener('click', () => {
+        clearTimeout(searchTimer);
+        doSearch();
+    });
+
+    // 点击搜索框外部关闭下拉列表
+    document.addEventListener('click', e => {
+        if (!e.target.closest('.gps-search-row')) hideResults();
+    });
+}
+
+function clearPresetSelectors() {
+    const brandSelect = document.getElementById('presetBrand');
+    const modelSelect = document.getElementById('presetModel');
+    const lensSelect = document.getElementById('presetLens');
+    const applyBtn = document.getElementById('applyPresetBtn');
+    if (!brandSelect) return;
+    brandSelect.value = '';
+    modelSelect.innerHTML = '<option value="">选择型号...</option>';
+    modelSelect.disabled = true;
+    lensSelect.innerHTML = '<option value="">选择镜头...</option>';
+    lensSelect.disabled = true;
+    if (applyBtn) applyBtn.disabled = true;
+    currentPresetMetadata = null;
+}
+
 // DOM 准备就绪时设置基础功能
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     // 添加 EXIF 部分切换功能
     const exifSection = document.querySelector('.exif-section');
     if (exifSection) {
@@ -399,10 +1134,16 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     }
-    
+
+    // 初始化设备预设选择器
+    initPresetSelector();
+
+    // 初始化 GPS 地点搜索
+    initGPSSearch();
+
     // 添加输出选项事件监听器
     setupOutputOptions();
-    
+
     // 添加地图容器可见性观察器
     setupMapVisibilityObserver();
 });
@@ -594,12 +1335,13 @@ function convertToDateTimeLocal(dateString) {
 
 function getFormData() {
     const formData = {};
-    
+
     // 获取所有表单字段
     const fields = [
         'make', 'model', 'software',
         'dateTime', 'dateTimeOriginal',
-        'iso', 'fNumber', 'focalLength', 'exposureTime',
+        'iso', 'fNumber', 'focalLength', 'focalLength35mm', 'exposureTime', 'flash',
+        'lensModel',
         'artist', 'copyright',
         'imageDescription', 'userComment'
     ];
@@ -612,8 +1354,8 @@ function getFormData() {
         if (element && element.value.trim() !== '') {
             let value = element.value.trim();
             
-            // 将 datetime-local 转换为 EXIF 格式
-            if (field.includes('date') || field.includes('Date') || field.includes('Time')) {
+            // 将 datetime-local 转换为 EXIF 格式（只处理日期字段，不处理 exposureTime）
+            if (field === 'dateTime' || field === 'dateTimeOriginal' || field === 'dateTimeDigitized') {
                 value = convertFromDateTimeLocal(value);
             }
             
@@ -637,17 +1379,24 @@ function getFormData() {
     if (Object.keys(gpsData).length > 0) {
         formData.gps = gpsData;
     }
-    
+
+    // 合并设备预设的隐藏元数据
+    if (currentPresetMetadata) {
+        Object.assign(formData, currentPresetMetadata);
+    }
+
     return formData;
 }
 
 function getOutputOptions() {
     const losslessCheckbox = document.getElementById('lossless');
-    const qualitySlider = document.getElementById('quality');
-    
+    const qualitySlider    = document.getElementById('quality');
+    const formatSelect     = document.getElementById('outputFormat');
+
     return {
         lossless: losslessCheckbox ? losslessCheckbox.checked : false,
-        quality: qualitySlider ? parseInt(qualitySlider.value) : 95
+        quality:  qualitySlider ? parseInt(qualitySlider.value) : 95,
+        format:   formatSelect  ? formatSelect.value : 'jpeg'
     };
 }
 
@@ -721,10 +1470,17 @@ function validateFormInput(field, value) {
 
 // 重置按钮处理器
 resetBtn.addEventListener('click', () => {
+    // 清空预设选择和搜索框
+    clearPresetSelectors();
+    const gpsSearchEl = document.getElementById('gpsSearch');
+    if (gpsSearchEl) gpsSearchEl.value = '';
+    const gpsResultsEl = document.getElementById('gpsSearchResults');
+    if (gpsResultsEl) { gpsResultsEl.innerHTML = ''; gpsResultsEl.style.display = 'none'; }
+
     if (originalExifData) {
         populateForm(originalExifData);
         showMessage('success', '已重置为原始值');
-        
+
         // 如果没有 GPS 数据，清除地图标记
         if (window.gpsMapComponent && (!originalExifData.gps || !originalExifData.gps.latitude)) {
             window.gpsMapComponent.clearMarker();

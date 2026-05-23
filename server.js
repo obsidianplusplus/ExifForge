@@ -66,7 +66,7 @@ const upload = multer({
   storage: storage,
   fileFilter: fileFilter,
   limits: {
-    fileSize: 10 * 1024 * 1024 // 10MB 限制
+    fileSize: 50 * 1024 * 1024 // 50MB 限制
   }
 });
 
@@ -133,8 +133,11 @@ app.get('/api/download/:filename', (req, res) => {
       });
     }
     
-    // 设置下载头信息
-    res.setHeader('Content-Type', 'image/jpeg');
+    // 根据扩展名设置正确的 MIME 类型
+    const mimeMap = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.heic': 'image/heic', '.heif': 'image/heif' };
+    const fileExt = path.extname(filename).toLowerCase();
+    const contentType = mimeMap[fileExt] || 'application/octet-stream';
+    res.setHeader('Content-Type', contentType);
     res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
     
     // 发送文件
